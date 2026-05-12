@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.trade.mapper.OrderMapper">
+
+    <resultMap id="orderResultMap" type="com.trade.entity.TradeOrder">
+        <id     column="id"             property="id"/>
+        <result column="order_no"       property="orderNo"/>
+        <result column="buyer_name"     property="buyerName"/>
+        <result column="seller_name"    property="sellerName"/>
+        <result column="goods_desc"     property="goodsDesc"/>
+        <result column="amount"         property="amount"/>
+        <result column="status"         property="status"/>
+        <result column="doc_hash"       property="docHash"/>
+        <result column="chain_order_id" property="chainOrderId"/>
+        <result column="tx_hash"        property="txHash"/>
+        <result column="creator_addr"   property="creatorAddr"/>
+        <result column="remark"         property="remark"/>
+        <result column="create_time"    property="createTime"/>
+        <result column="update_time"    property="updateTime"/>
+        <result column="is_deleted"     property="isDeleted"/>
+    </resultMap>
+
+    <select id="selectByStatus" resultMap="orderResultMap">
+        SELECT * FROM trade_order
+        WHERE is_deleted = 0
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <update id="updateStatusById">
+        UPDATE trade_order
+        <set>
+            update_time = NOW(),
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="txHash != null and txHash != ''">
+                tx_hash = #{txHash},
+            </if>
+        </set>
+        WHERE id = #{id} AND is_deleted = 0
+    </update>
+
+</mapper>

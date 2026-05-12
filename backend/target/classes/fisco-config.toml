@@ -1,0 +1,18 @@
+[cryptoMaterial]
+    # 证书目录（相对于 classpath 或绝对路径）
+    # 将节点 sdk/ 目录下的 ca.crt、sdk.crt、sdk.key 复制到 src/main/resources/conf/ 下
+    certPath = "conf"
+
+[network]
+    # 节点连接配置，可配置多个节点实现负载均衡
+    peers = ["192.168.101.132:20200"]    # 替换为实际节点 IP:channel端口
+
+[account]
+    # 账户私钥文件路径（可留空，SDK 会自动生成临时账户）
+    # keyStoreDir = "account"
+    # accountFileFormat = "pem"
+
+[threadPool]
+    channelProcessorThreadSize = "16"
+    receiptProcessorThreadSize = "16"
+    maxBlockingQueueSize = "102400"
